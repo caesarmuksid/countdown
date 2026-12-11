@@ -7,114 +7,21 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>Countdown to December 19, 2027</title>
-    <style>
-      :root {
-        --bg: #eef3f1;
-        --ink: #17302b;
-        --muted: #5d7570;
-        --accent: #1f7a68;
-        box-sizing: border-box;
-        padding-top: env(safe-area-inset-top, 0px);
-        padding-bottom: env(safe-area-inset-bottom, 0px);
-        color-scheme: light;
-      }
-
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) {
-          --bg: #0f1b19;
-          --ink: #e4f0ec;
-          --muted: #8aa7a0;
-          --accent: #5fd0b6;
-          color-scheme: dark;
-        }
-      }
-
-      html,
-      body {
-        height: 100%;
-        margin: 0;
-      }
-
-      body {
-        background: var(--bg);
-        color: var(--ink);
-        font-family: Georgia, "Times New Roman", serif;
-        display: grid;
-        place-items: center;
-        text-align: center;
-        padding: 1.5rem;
-        box-sizing: border-box;
-      }
-
-      .days {
-        font-size: clamp(6rem, 28vw, 15rem);
-        line-height: 1;
-        margin: 0;
-        color: var(--accent);
-        font-variant-numeric: tabular-nums;
-        letter-spacing: -0.03em;
-      }
-
-      .label {
-        font-size: clamp(1.4rem, 5vw, 2.2rem);
-        margin: 0.25rem 0 1.5rem;
-      }
-
-      .target {
-        color: var(--muted);
-        font-size: 1.05rem;
-        margin: 0;
-      }
-
-      .time {
-        color: var(--muted);
-        font-size: 1.05rem;
-        margin-top: 0.5rem;
-        font-variant-numeric: tabular-nums;
-      }
-    </style>
+    <title>Countdown</title>
+    <link rel="stylesheet" href="./styles.css" />
   </head>
 
   <body>
     <main>
       <p class="days" id="days">0</p>
       <p class="label" id="label">days to go</p>
-      <p class="target">until December 19, 2027</p>
-      <p class="time" id="time"></p>
+      <p class="target" id="target-text"></p>
+      <p class="chosen" id="chosen-text"></p>
+      <blockquote class="promise">
+        <span id="promise-line-one">not promises of an easy path,</span>
+        <span id="promise-line-two">just both of us trying</span>
+      </blockquote>
     </main>
-    <script>
-      const target = new Date(2027, 11, 19); // Dec 19, 2027, local midnight
-      const pad = (n) => String(n).padStart(2, "0");
-
-      function tick() {
-        const now = new Date();
-        const diff = target - now;
-        if (diff <= 0) {
-          document.getElementById("days").textContent = "0";
-          document.getElementById("label").textContent = "It’s here!";
-          document.getElementById("time").textContent = "";
-          return;
-        }
-        // Whole calendar days remaining (ignores time of day)
-        const today = new Date(
-          now.getFullYear(),
-          now.getMonth(),
-          now.getDate(),
-        );
-        const days = Math.round((target - today) / 86400000);
-        document.getElementById("days").textContent = days;
-        document.getElementById("label").textContent =
-          days === 1 ? "day to go" : "days to go";
-
-        const h = Math.floor(diff / 3600000) % 24;
-        const m = Math.floor(diff / 60000) % 60;
-        const s = Math.floor(diff / 1000) % 60;
-        document.getElementById("time").textContent =
-          `${pad(h)}:${pad(m)}:${pad(s)} left in today’s countdown`;
-      }
-      tick();
-      setInterval(tick, 1000);
-    </script>
+    <script src="./script.js"></script>
   </body>
 </html>
